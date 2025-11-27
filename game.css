@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0px, #16213e 1000px);
+    height: 1000px;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    width: 900px;
+    height: 930px;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+    color: cyan;
+    font-weight: 700;
+}
+
+#stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#stats div {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#stats span:first-child {
+    color: #8892b0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+#stats span:last-child {
+    font-size: 26px;
+    font-weight: 700;
+    color: cyan;
+}
+
+#myCanvas {
+    border-radius: 8px;
+    background: rgb(12, 12, 24);
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+#buttons-container {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+button {
+    background: cyan;
+    color: #0a192f;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    font-size: 16px;
+}
+
+button:hover { 
+    transform: translateY(-1px); 
+}
+
+button:active { 
+    transform: translateY(0px); 
+}
+
+button:disabled {
+    background: #495670;
+    color: #8892b0;
+    cursor: not-allowed;
+}
+
+.start-game,
+.game-over,
+.won-game {
+    position: fixed;
+    top: 470px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 16px;
+    z-index: 9999;
+}
+
+.start-game h2,
+.game-over h2,
+.won-game h2 {
+    color: cyan;
+    margin-bottom: 15px;
+}
+
+.start-game {
+    background: #111;
+    padding: 30px 50px;
+}
+
+.start-game h2 { 
+    font-size: 24px; 
+}
+.start-game p { 
+    margin-bottom: 15px; 
+    font-size: 16px; 
+}
+
+.game-over h2,
+.won-game h2 {
+    font-size: 32px;
+}
+
+.game-over p,
+.won-game p {
+    margin: 10px 0px;
+    color: #ccd6f6;
+    font-size: 17px;
+}
+
+.game-over button,
+.won-game button {
+    margin-top: 20px;
+    padding: 12px 26px;
+    font-size: 16px;
+    border-radius: 10px;
+    background: cyan;
+    color: #0a192f;
+    font-weight: 700;
+}
+
+#difficulty {
+    margin: 20px 0px;
+    display: flex;
+    gap: 10px;
+}
+
+.difficulty-button {
+    flex: 1;
+    padding: 12px 0px;
+    background: #253858;
+    color: white;
+    font-weight: 600;
+    border: 2px solid #233554;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 16px;
+}
+
+.difficulty-button:hover {
+    background: #3a506b;
+}
+
+.difficulty-button.selected {
+    background: cyan ;
+    color: #0a192f ;
+    border-color: cyan ;
+}
+
+.game-over {
+    display: none;
+    background: #112240;
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.won-game {
+    display: none;
+    background: #0b1736;
+    border: 1px solid rgba(100, 255, 218, 0.2);
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooting Game</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+    <div id="container">
+        <h1>SPACE INVADERS SHOOTING GAME</h1>
+
+        <div id="stats">
+            <div><span>SCORE</span><span id="score">0</span></div>
+            <div><span>LIVES</span><span id="lives">3</span></div>
+            <div><span>HIGH SCORE</span><span id="highScore">0</span></div>
+        </div>
+
+        <canvas id="myCanvas" width="800" height="600"></canvas>
+        <br>
+        <div id="buttons-container">
+            <button id="startButton">START GAME</button>
+            <button id="pauseButton" disabled>PAUSE</button>
+            <button id="restartButton">RESTART</button>
+        </div>
+    </div>
+    
+    <div id="start" class="start-game">
+        <h2>SPACE INVADERS</h2>
+        <p>Select Difficulty:</p>
+
+        <div id="difficulty">
+            <button class="difficulty-button selected" data-difficulty="easy">EASY</button>
+            <button class="difficulty-button" data-difficulty="medium">MEDIUM</button>
+            <button class="difficulty-button" data-difficulty="hard">HARD</button>
+        </div>
+
+        <button onclick="startGameMenu()">START MISSION</button>
+    </div>
+
+    <div id="gameOver" class="game-over">
+        <h2>GAME OVER</h2>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <p>Aliens Destroyed: <span id="aliensDestroyed">0</span></p>
+        <p>High Score: <span id="finalHighScore">0</span></p>
+        <button onclick="restartGame()">TRY AGAIN</button>
+    </div>
+
+    <div id="victory" class="won-game">
+        <h2>VICTORY!</h2>
+        <p>YOU SAVED EARTH!</p>
+        <p>Final Score: <span id="victoryScore">0</span></p>
+        <p>Total Aliens Destroyed: <span id="victoryAliens">0</span></p>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    </div>
+
+    <script src="game.js" defer></script>
+</body>
+</html>
